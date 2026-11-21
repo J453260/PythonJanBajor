@@ -38,7 +38,6 @@ class Rectangle:
 class TestRectangle(unittest.TestCase):
 
     def setUp(self):
-        """Inicjalizacja nowych przykładowych prostokątów."""
         # Prostokąt o rogach (-1, -1) i (3, 2) -> szerokość 4, wysokość 3, pole 12
         self.r1 = Rectangle(-1, -1, 3, 2)
         # Prostokąt identyczny jak r1
@@ -59,20 +58,16 @@ class TestRectangle(unittest.TestCase):
         self.assertFalse(self.r1 != self.r2)
 
     def test_center(self):
-        # Środek odcinka łączącego (-1,-1) i (3,2): ((-1+3)/2, (-1+2)/2) = (1.0, 0.5)
         c = self.r1.center()
         self.assertEqual(c, Point(1.0, 0.5))
 
     def test_area(self):
-        # Szerokość = 3 - (-1) = 4, Wysokość = 2 - (-1) = 3 -> Pole = 12
         self.assertEqual(self.r1.area(), 12)
 
-        # Test innego prostokąta: od (0,0) do (5,5) -> pole 25
         r_square = Rectangle(0, 0, 5, 5)
         self.assertEqual(r_square.area(), 25)
 
     def test_move(self):
-        # Przesunięcie prostokąta (1, 1) do (3, 3) o wektor (2, -4)
         r = Rectangle(1, 1, 3, 3)
         r.move(2, -4)
         self.assertEqual(r.pt1, Point(3, -3))
