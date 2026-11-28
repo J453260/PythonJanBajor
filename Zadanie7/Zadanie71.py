@@ -8,15 +8,14 @@ class Frac:
     def __init__(self, x=0, y=1):
         if y == 0:
             raise ValueError("mianownik nie może być zerem")
-        if y < 0:                      # znak trzymamy w liczniku
+        if y < 0:
             x, y = -x, -y
-        d = gcd(x, y)                  # gcd(0, y) == y, więc 0/y -> 0/1
+        d = gcd(x, y)
         self.x = x // d
         self.y = y // d
 
     @staticmethod
     def _to_frac(other):
-        """Zamienia int na Frac, inne typy zwraca bez zmian (None)."""
         if isinstance(other, Frac):
             return other
         if isinstance(other, int):
@@ -29,7 +28,6 @@ class Frac:
     def __repr__(self):
         return f"Frac({self.x}, {self.y})"
 
-    # --- porównania ---
     def __eq__(self, other):
         other = self._to_frac(other)
         if other is None:
@@ -44,7 +42,7 @@ class Frac:
         other = self._to_frac(other)
         if other is None:
             return NotImplemented
-        return self.x * other.y < other.x * self.y   # mianowniki > 0
+        return self.x * other.y < other.x * self.y
 
     def __le__(self, other):
         other = self._to_frac(other)
@@ -52,7 +50,10 @@ class Frac:
             return NotImplemented
         return self.x * other.y <= other.x * self.y
 
-    # --- arytmetyka ---
+    #def __gt__(self, other): pass
+
+    #def __ge__(self, other): pass
+
     def __add__(self, other):
         other = self._to_frac(other)
         if other is None:
@@ -98,14 +99,13 @@ class Frac:
     __div__ = __truediv__
     __rdiv__ = __rtruediv__
 
-    # --- operatory jednoargumentowe ---
     def __pos__(self):
         return self
 
     def __neg__(self):
         return Frac(-self.x, self.y)
 
-    def __invert__(self):           # odwrotność: ~frac
+    def __invert__(self):
         if self.x == 0:
             raise ZeroDivisionError("odwrotność zera")
         return Frac(self.y, self.x)
