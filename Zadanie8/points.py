@@ -4,9 +4,9 @@ import math
 class Point:
     """Klasa reprezentująca punkty na płaszczyźnie."""
 
-    def __init__(self, x1, y1, x2, y2):
-        self.pt1 = Point(x1, y1)
-        self.pt2 = Point(x2, y2)
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
 
     def __str__(self): # zwraca string "(x, y)"
         return f"({self.x}, {self.y})"
